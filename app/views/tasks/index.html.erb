@@ -1,16 +1,24 @@
-<h1>Task List</h1>
+<div class="container my-5" style="max-width: 600px;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Task List</h1>
+    <%= link_to new_task_path, class: "btn btn-primary" do %>
+      <i class="fas fa-plus"></i> Add new task
+    <% end %>
+  </div>
 
-<ul>
-  <% @tasks.each do |task| %>
-    <li>
-      <%= link_to task.title, task_path(task) %>
-      <%= task.completed ? "✓" : "✗" %>
-      <%= link_to "Delete",
-        task_path(task),
-        data: {turbo_method: :delete, turbo_confirm: "Are you sure?"}
-      %>
-    </li>
-  <% end %>
-</ul>
-
-<%= link_to "Add new task", new_task_path %>
+  <ul class="list-group">
+    <% @tasks.each do |task| %>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+          <input type="checkbox" class="form-check-input me-3" <%= "checked" if task.completed? %> disabled>
+          <%= link_to task.title, task_path(task), class: "text-decoration-none" %>
+        </div>
+        <%= link_to task_path(task),
+          data: {turbo_method: :delete, turbo_confirm: "Are you sure?"},
+          class: "btn btn-danger btn-sm" do %>
+          <i class="fas fa-trash"></i>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</div>
