@@ -1,24 +1,27 @@
-# README
+# Rails Task Manager
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A simple task management application built with Ruby on Rails. This app allows users to create, view, edit, and delete tasks with completion tracking.
 
-Things you may want to cover:
+## Features
 
-* Ruby version
+- ✅ Create new tasks with title and details
+- 📝 Edit existing tasks
+- 👁️ View task details
+- 🗑️ Delete tasks with confirmation
+- ☑️ Mark tasks as completed or pending
+- 🎨 Bootstrap-styled interface with responsive design
 
-* System dependencies
+## Getting Started
 
-* Configuration
+1. Clone the repository
+2. Run `bundle install` to install dependencies
+3. Run `rails db:migrate` to set up the database
+4. Start the server with `rails server`
+5. Visit `http://localhost:3000` in your browser
 
-* Database creation
+## Technologies Used
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+- Ruby on Rails
+- Bootstrap 5
+- Font Awesome icons
+- SQLite (development)
